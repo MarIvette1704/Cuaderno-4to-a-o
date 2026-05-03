@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Mi Cuaderno</title>
+
+<style>
+body {
+  background: #FFC2B4;
+  font-family: Arial;
+  margin: 0;
+  padding: 40px;
+}
+
+/* CONTENEDOR */
+.container {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 40px;
+  justify-items: center;
+}
+
+/* CUADERNO */
+.cuaderno {
+  width: 120px;
+  height: 160px;
+  background: white;
+  border-radius: 12px;
+  position: relative;
+  padding: 15px;
+  text-align: center;
+  cursor: pointer;
+  transform: scale(0);
+  animation: aparecer 0.5s forwards, flotar 3s infinite ease-in-out;
+}
+
+.borde {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 15px;
+  height: 100%;
+  border-radius: 12px 0 0 12px;
+}
+
+.titulo {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.prof {
+  font-size: 12px;
+}
+
+/* ANIMACIONES */
+@keyframes aparecer {
+  from { transform: scale(0.1); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes flotar {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+  100% { transform: translateY(0px); }
+}
+
+/* LIBRO */
+#libro {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  width: 80vw;
+  height: 80vh;
+  display: flex;
+  gap: 10px;
+  z-index: 1000;
+  transition: 0.4s;
+}
+
+#libro.activo {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.pagina {
+  width: 50%;
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  overflow-y: auto;
+  font-size: 18px;
+}
+
+/* BOTONES */
+.flecha, .cerrar, .zoom {
+  display: none;
+  z-index: 9999;
+}
+
+.flecha {
+  position: fixed;
+  bottom: 20px;
+  font-size: 28px;
+  cursor: pointer;
+  background: rgba(255,255,255,0.6);
+  border: none;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.izq { left: 20px; }
+.der { right: 20px; }
+
+.cerrar {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  font-size: 20px;
+  cursor: pointer;
+  background: rgba(255,255,255,0.6);
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.zoom {
+  position: fixed;
+  top: 20px;
+  right: 80px;
+  display: flex;
+  gap: 5px;
+}
+
+.zoom button {
+  background: rgba(255,255,255,0.6);
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+/* 📱 MODO CELULAR */
+@media (max-width: 768px) {
+
+  body {
+    padding: 10px;
+  }
+
+  .container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .cuaderno {
+    width: 100px;
+    height: 140px;
+  }
+
+  #libro {
+    flex-direction: column;
+    touch-action: none; /* 👈 esto va acá */
+  }
+
+  .pagina {
+    width: 100% !important;
+  }
+
+  #pagina-der {
+    display: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="cuaderno" style="animation-delay:0s" onclick="abrir(0)">
+  <div class="borde" style="background:#FFC1EC"></div>
+  <div class="titulo" style="color:#FFC1EC">EDUC. FÍSICA</div>
+</div>
+
+<div class="cuaderno" style="animation-delay:0.2s" onclick="abrir(1)">
+  <div class="borde" style="background:#C6C1FF"></div>
+  <div class="titulo" style="color:#C6C1FF">FÍSICA</div>
+  <div class="prof">Prof: Colagiola Regina</div>
+</div>
+
+<div class="cuaderno" style="animation-delay:0.4s" onclick="abrir(2)">
+  <div class="borde" style="background:#FFFEC1"></div>
+  <div class="titulo" style="color:#FFFEC1">FORM. ÉTICA</div>
+  <div class="prof">Prof: Santillan</div>
+</div>
+
+<div class="cuaderno" style="animation-delay:0.6s" onclick="abrir(3)">
+  <div class="borde" style="background:#C2FFC1"></div>
+  <div class="titulo" style="color:#C2FFC1">GEOGRAFÍA</div>
+  <div class="prof">Prof: Bianchetti</div>
+</div>
+
+<div class="cuaderno" style="animation-delay:0.8s" onclick="abrir(4)">
+  <div class="borde" style="background:#C1F9FF"></div>
+  <div class="titulo" style="color:#C1F9FF">INGLÉS</div>
+  <div class="prof">Prof: Fernandez</div>
+</div>
+
+<div class="cuaderno" style="animation-delay:1s" onclick="abrir(5)">
+  <div class="borde" style="background:#000000"></div>
+  <div class="titulo">INSTR. Y CONTR.</div>
+  <div class="prof">Prof: Papia</div>
+</div>
+
+<div class="cuaderno" style="animation-delay:1.2s" onclick="abrir(6)">
+  <div class="borde" style="background:#FF7C7C"></div>
+  <div class="titulo" style="color:#FF7C7C">LENGUA</div>
+  <div class="prof">Prof: Peralta</div>
+</div>
+
+<div class="cuaderno" style="animation-delay:1.4s" onclick="abrir(7)">
+  <div class="borde" style="background:#B4B4B4"></div>
+  <div class="titulo" style="color:#B4B4B4">MATEMÁTICA</div>
+  <div class="prof">Prof: Doccola</div>
+</div>
+
+<div class="cuaderno" style="animation-delay:1.6s" onclick="abrir(8)">
+  <div class="borde" style="background:#CAF2E6"></div>
+  <div class="titulo" style="color:#CAF2E6">MICROBIOLOGÍA</div>
+  <div class="prof">Prof: Catalano</div>
+</div>
+
+<div class="cuaderno" style="animation-delay:1.8s" onclick="abrir(9)">
+  <div class="borde" style="background:#8F5E36"></div>
+  <div class="titulo" style="color:#8F5E36">ORG. Y GEST</div>
+  <div class="prof">Prof: Díaz</div>
+</div>
+
+<div class="cuaderno" style="animation-delay:2s" onclick="abrir(10)">
+  <div class="borde" style="background:#FFCEA2"></div>
+  <div class="titulo" style="color:#FFCEA2">QUÍMICA GRAL.</div>
+  <div class="prof">Prof: Peralta</div>
+</div>
+
+<div class="cuaderno" style="animation-delay:2.2s" onclick="abrir(11)">
+  <div class="borde" style="background:#D8C7FA"></div>
+  <div class="titulo" style="color:#D8C7FA">QUÍMICA INORG.</div>
+  <div class="prof">Prof: Catalano</div>
+</div>
+
+</div>
+
+<div id="libro">
+  <div class="pagina" id="pagina-izq"></div>
+  <div class="pagina" id="pagina-der"></div>
+</div>
+
+<button class="flecha izq" id="btnIzq" onclick="anterior()">⬅</button>
+<button class="flecha der" id="btnDer" onclick="siguiente()">➡</button>
+<button class="cerrar" id="btnCerrar" onclick="cerrarLibro()">✖</button>
+
+<div class="zoom" id="zoomBtns">
+  <button onclick="zoomIn()">➕</button>
+  <button onclick="zoomOut()">➖</button>
+</div>
+
+<script>
+let paginaActual = 0;
+let escala = 1;
+let cuadernoActual = 0;
+
+const contenidos = Array.from({length: 12}, (_, c) =>
+  Array.from({length: 10}, (_, i) => [
+    `Cuaderno ${c+1} - Página ${i*2+1}`,
+    `Cuaderno ${c+1} - Página ${i*2+2}`
+  ])
+);
+
+// 🔥 SOLO REEMPLAZO INGLÉS (3 páginas)
+contenidos[4] = [
+[
+`📘 INGLÉS – 09-03-26<br><br>
+Classroom: a77wjiyf<br><br>
+Shallow<br><br>
+
+A) Fill in the blanks with words from the box.<br><br>
+
+Tell me __________ girl<br>
+Are you __________ in this modern __________?<br>
+Or do you __________ more?<br>
+Is there something else you're __________ for?<br><br>
+
+I'm __________<br>
+In all the __________ times, I find myself longin' for __________<br>
+And in the __________ times, I fear myself<br><br>
+
+B) Odd one out.<br><br>
+
+Tell me something, little boy<br>
+Aren't you tired trying to fill that big void?<br>
+Or do you ever need more?<br>
+Ain't it hard keeping it so hardcore?<br><br>
+
+I'm always falling<br>
+In all the good times, I never find myself longing for change<br>
+And in the bad times, I sometimes fear myself<br><br>
+
+C) Put the lines in order.<br><br>
+
+_____ where they can't hurt us<br>
+_____ We're far from the shallow now<br>
+_____ Crash through the surface`,
+
+`_____ I'm off the deep end<br>
+_____ I'll never meet the ground<br>
+_____ In the sha-ha, sha-ha-llow<br>
+_____ We're far from the shallow now<br>
+_____ In the sha-, shallow<br>
+_____ In the sha-ha-sha-la-la-llow<br>
+_____ Watch as I dive in<br><br>
+
+📘 16-03-2026<br><br>
+Verb Vocabulary<br>
+is / es<br><br>
+
+tell = contar<br>
+work = trabajar<br>
+love = amar / amor<br>
+sleep = dormir<br>
+stay = quedarse<br>
+take care = cuidar<br>
+goes = va<br>
+gets into trouble = meterse en problemas<br>
+plays = juega<br>
+study = estudiar<br>
+talk = hablar<br>
+understand = entender<br>
+watch = ver<br>
+like = gustar<br>
+think = creer<br>
+laugh = reír<br>
+enjoy = disfrutar<br>
+show = mostrar`
+],
+
+[
+`📘 (Gramática)<br><br>
+
+I / You → play → don’t play<br>
+He / She / It → plays → doesn’t have / doesn’t play<br>
+We / You / They → play → don’t play<br><br>
+
+📘 Unit 1 – Page 5<br><br>
+
+Exercises: d, e, f<br><br>
+
+📘 Homework<br><br>
+
+Ex 1, 2, 3, 4 – Page 4<br><br>
+
+📘 13-04-26<br>
+
+A) Complete with the Present Simple<br><br>
+
+Paul ______ (play) the guitar. He ______ (not play) the piano.<br>
+Meca and her friends ______ (do) sports.<br>
+Meca ______ (practice) handball, but her friends ______ (practice) softball.<br>
+I ______ (live) in horror films. I ______ (not like) comedies.<br>
+Sandra ______ (live) in London.<br>
+She ______ (speak) English.<br>
+She ______ (not speak) French.<br>
+I ______ (speak) French.<br>
+I ______ (not speak) English`,
+
+`B) Complete with the Present Continuous<br><br>
+
+I ______ (listen) to music.<br>
+I ______ (not watch) TV.<br>
+The boys ______ (have) a party.<br>
+They ______ (not sleep).<br>
+The dog ______ (eat) a shoe.<br>
+Lisa ______ (work) now.<br>
+Her friends ______ (not work).<br>
+They ______ (go) to the cinema.<br>
+Victor ______ (run) a marathon.<br>
+He ______ (not win).<br>
+He ______ (arrive) last.<br>
+The Rolling Stones ______ (come) to Argentina next year.<br>
+They ______ (play) in River Stadium.<br><br>
+
+C) Answer<br><br>
+
+Do you live in Rosario? __________<br>
+Does your teacher live in Rosario? __________<br>
+Do your friends study? __________<br>
+Are they studying now? __________<br>
+Are you studying now? __________<br><br>
+
+D) Put in order to make questions<br><br>
+
+football / Robert / now / is / playing<br>
+Maike / play / does / in the morning / video games<br>
+today / it / is / raining<br>
+blowing / the wind / is<br>
+pandas / do / in Antarctica / live`
+]
+
+];
+
+function sonido(){
+  let audio = new Audio("https://assets.mixkit.co/sfx/preview/mixkit-bubble-pop-up-alert-notification-2357.mp3");
+  audio.play();
+}
+
+function abrir(index){
+  cuadernoActual = index;
+
+  const libro = document.getElementById("libro");
+
+  // 🔥 RESET (ESTO SOLUCIONA TU BUG)
+  escala = 1;
+  libro.style.transform = "translate(-50%, -50%) scale(1)";
+
+  libro.classList.add("activo");
+
+  document.getElementById("btnIzq").style.display = "block";
+  document.getElementById("btnDer").style.display = "block";
+  document.getElementById("btnCerrar").style.display = "block";
+  document.getElementById("zoomBtns").style.display = "flex";
+
+  paginaActual = 0;
+  mostrarPaginas();
+  sonido();
+}
+
+function cerrarLibro(){
+  document.getElementById("libro").style.transform = "";
+
+  document.getElementById("btnIzq").style.display = "none";
+  document.getElementById("btnDer").style.display = "none";
+  document.getElementById("btnCerrar").style.display = "none";
+  document.getElementById("zoomBtns").style.display = "none";
+
+  // 🔥 SOLUCIÓN AGREGADA (NO MODIFICA LO ANTERIOR)
+  escala = 1;
+  document.getElementById("libro").style.transform =
+    "translate(-50%, -50%) scale(0)";
+}
+
+function mostrarPaginas(){
+  let contenido = contenidos[cuadernoActual];
+
+  if(window.innerWidth <= 768){
+
+    // 🔥 FLATTEN (convertir pares en lista simple)
+    let paginas = contenido.flat();
+
+    document.getElementById("pagina-izq").style.display = "block";
+    document.getElementById("pagina-der").style.display = "none";
+
+    document.getElementById("pagina-izq").innerHTML = paginas[paginaActual];
+
+  } else {
+
+    let pagina = contenido[paginaActual];
+
+    document.getElementById("pagina-izq").style.display = "block";
+    document.getElementById("pagina-der").style.display = "block";
+
+    document.getElementById("pagina-izq").innerHTML = pagina[0];
+    document.getElementById("pagina-der").innerHTML = pagina[1];
+  }
+}
+
+function siguiente(){
+  let contenido = contenidos[cuadernoActual];
+
+  if(window.innerWidth <= 768){
+
+    let paginas = contenido.flat();
+
+    if(paginaActual < paginas.length - 1){
+      paginaActual++;
+    }
+
+  } else {
+
+    if(paginaActual < contenido.length - 1){
+      paginaActual++;
+    }
+  }
+
+  mostrarPaginas();
+  sonido();
+}
+
+function anterior(){
+  if(paginaActual > 0){
+    paginaActual--;
+    mostrarPaginas();
+    sonido();
+  }
+}
+
+function zoomIn(){
+  escala += 0.1;
+  document.getElementById("libro").style.transform =
+    `translate(-50%, -50%) scale(${escala})`;
+}
+
+function zoomOut(){
+  escala -= 0.1;
+  document.getElementById("libro").style.transform =
+    `translate(-50%, -50%) scale(${escala})`;
+}
+
+let distanciaInicial = null;
+let escalaInicial = 1;
+
+const libro = document.getElementById("libro");
+
+// 📱 DETECTAR PINCH (2 dedos)
+libro.addEventListener("touchstart", (e) => {
+  if (e.touches.length === 2) {
+    distanciaInicial = getDistancia(e.touches);
+    escalaInicial = escala;
+  }
+});
+
+// 📱 HACER ZOOM CON LOS DEDOS
+libro.addEventListener("touchmove", (e) => {
+  if (e.touches.length === 2) {
+    e.preventDefault();
+
+    let distanciaActual = getDistancia(e.touches);
+    let factor = distanciaActual / distanciaInicial;
+
+    escala = escalaInicial * factor;
+
+    // límites
+    if (escala < 0.5) escala = 0.5;
+    if (escala > 3) escala = 3;
+
+    libro.style.transform =
+      `translate(-50%, -50%) scale(${escala})`;
+  }
+});
+
+// 📏 CALCULAR DISTANCIA ENTRE DEDOS
+function getDistancia(touches) {
+  let dx = touches[0].clientX - touches[1].clientX;
+  let dy = touches[0].clientY - touches[1].clientY;
+  return Math.sqrt(dx * dx + dy * dy);
+}
+</script>
+
+</body>
+</html> 
